@@ -1,0 +1,67 @@
+Question 1: Describe different types of data sources used in ETL with suitable examples.  
+
+Answer: In a modern data stack, we don't just pull from one place. We deal with:
+
+Structured Sources: These are relational databases like MySQL or Oracle where data lives in rigid tables.
+Flat Files: The most common are CSVs (simple text) or Excel sheets used by finance teams.
+Semi-Structured: Think JSON or XML files—these are standard for web data and mobile app logs.
+SaaS/Cloud Apps: Modern companies extract data directly from platforms like Salesforce or Google Analytics via APIs.
+
+Question 2: What is data extraction? Explain its role in the ETL pipeline.  
+
+Answer: Extraction is the "first mile" of the data journey. It’s the process of reaching into various source systems and retrieving raw data.
+
+The Role: It’s the entry point. Without it, the "Transform" and "Load" stages have nothing to work with. If extraction fails or is slow, your entire dashboard or AI model stays empty.
+
+
+Question 3: Explain the difference between CSV and Excel in terms of extraction and ETL usage.  
+
+Answer: The market prefers CSVs for heavy lifting, and here's why:
+
+CSV: It's plain text, lightweight, and incredibly fast for a machine to read. It's the standard for moving millions of rows because it doesn't have "bloat".
+Excel: It's a binary format that includes formatting, bold text, and formulas. This makes it slower to extract because the ETL tool has to strip away all that "human-friendly" stuff to get to the raw data.
+
+Question 4: Explain the steps involved in extracting data from a relational database.  
+
+Answer: We follow a sequence:
+
+
+Connection: Securely connect using drivers like JDBC or ODBC.
+Selection: Identify exactly which tables and columns are needed—never pull everything if you don't have to.
+Strategy: Decide if you’re doing a "Full Extraction" (the whole table) or an "Incremental Extraction" (only what's new since yesterday).
+Transfer: Run the query and move the results into a staging area.
+Audit: Double-check that the row counts match so you didn't lose data in transit.
+
+Question 5: Explain three common challenges faced during data extraction.  
+
+Answer: Extraction is where things usually break. You have to watch out for:
+
+Data Integrity: Missing values or inconsistent formats coming from the source.
+System Stress: If you extract too much data during peak hours, you might crash the production database.
+Schema Evolution: If the source team changes a column name (Schema Drift) without telling you, your pipeline breaks immediately.
+
+Question 6: What are APIs? Explain how APIs help in real-time data extraction.  
+
+Answer: APIs (Application Programming Interfaces) are the "waiters" of the data world—you ask for data, and they bring it back from the server.
+
+Real-time Power: Instead of waiting for a big file to be sent at midnight (batching), APIs allow us to pull data the second an event happens. This is how companies keep live dashboards updated 24/7.
+
+Question 7: Why are databases preferred for enterprise-level data extraction?  
+
+Answer: Enterprises don't play around with small files. They use databases because:
+
+Security: You get tight access controls and audit trails.
+Scalability: They can handle billions of rows (petabytes) without breaking.
+Data Integrity: Relationships between tables stay intact.
+Performance: You can filter data at the source so you only extract what’s necessary.
+
+
+Question 8: What steps should an ETL developer take when extracting data from large CSV files (1GB+)?  
+
+Answer: If you try to load a 1GB file into memory, your server will crash. A smart developer uses:
+
+
+Chunking: Processing the file in small pieces (e.g., 50k rows at a time).
+Parallel Loading: Using multiple "workers" to read different parts of the file at once.
+Explicit Schema: Don't let the tool "guess" data types; define them manually to save processing time.
+Compression: Use compressed formats like Gzip to speed up the transfer.
